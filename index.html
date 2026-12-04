@@ -714,7 +714,7 @@
             <div class="auto-sync-box">
               <div class="sub">真實 poe.ninja / JSON 來源（瀏覽器直連 poe.ninja 若遇 CORS 被擋，可填同源/代理 JSON 網址，或直接貼上 JSON 匯入）</div>
               <div class="auto-sync-row">
-                <input id="rateJsonUrl" type="text" placeholder="例如 ./ninja.json 或你的代理/GitHub Pages JSON 網址" />
+                <input id="rateJsonUrl" type="text" value="https://weijay427.github.io/poe2arbitrage/ninja.json" placeholder="例如 https://weijay427.github.io/poe2arbitrage/ninja.json" />
                 <span class="sub">每</span>
                 <input id="rateSyncMinutes" type="number" min="1" max="120" step="1" value="5" onchange="onAutoRateToggle()" />
                 <span class="sub">分</span>
@@ -1338,33 +1338,121 @@
 
 
     const NINJA_CACHE_KEY = 'poe2_arb_ninja_cache_v1';
+    const NINJA_AUTO_SYNC_MS = 30 * 60 * 1000;
+
+    // 針對你 ninja.json 實際鍵名（小寫連字號短 ID，且以 divine=1.0 為基準）建立中文品名對照
     const NINJA_ITEM_MAP = {
-      '神聖石': ['divine orb', 'divine'],
-      '崇高石': ['exalted orb', 'exalted'],
-      '混沌石': ['chaos orb', 'chaos'],
-      '瓦爾寶珠': ['vaal orb', 'vaal'],
-      '破裂石': ['fracturing orb', 'fracturing'],
-      '機會石': ['orb of chance', 'chance'],
-      '無效石': ['orb of annulment', 'annulment'],
-      '點金石': ['orb of alchemy', 'alchemy'],
-      '富豪石': ['regal orb', 'regal'],
-      '蛻變石': ['orb of transmutation', 'transmutation'],
-      '增幅石': ['orb of augmentation', 'augmentation'],
-      '卡蘭德的魔鏡': ['mirror of kalandra', 'kalandra'],
-      '悉妮蔻拉的髮絲': ['hinekora'],
-      '晦澀之鑰': ['obscured reliquary key', 'reliquary key'],
-      '寶石匠的稜鏡': ['gemcutter'],
-      '玻璃彈珠': ['glassblower'],
-      '磨刀石': ['blacksmith'],
-      '護甲片': ['armourer'],
-      '奧術蝕刻師': ['arcanist'],
-      '深淵迴響之兆': ['omen of abyssal echoes', 'abyssal echoes', '深淵迴響']
+      '神聖石': ['divine', 'divine orb'],
+      '混沌石': ['chaos', 'chaos orb'],
+      '崇高石': ['exalted', 'exalted orb'],
+      '完美崇高石': ['perfect-exalted-orb', 'perfect exalted orb'],
+      '高階崇高石': ['greater-exalted-orb', 'greater exalted orb'],
+      '完美混沌石': ['perfect-chaos-orb', 'perfect chaos orb'],
+      '高階混沌石': ['greater-chaos-orb', 'greater chaos orb'],
+      '完美富豪石': ['perfect-regal-orb', 'perfect regal orb'],
+      '高階富豪石': ['greater-regal-orb', 'greater regal orb'],
+      '富豪石': ['regal', 'regal orb'],
+      '點金石': ['alch', 'orb of alchemy'],
+      '增幅石': ['aug', 'orb of augmentation'],
+      '高階增幅石': ['greater-orb-of-augmentation', 'greater orb of augmentation'],
+      '完美增幅石': ['perfect-orb-of-augmentation', 'perfect orb of augmentation'],
+      '蛻變石': ['transmute', 'orb of transmutation'],
+      '高階蛻變石': ['greater-orb-of-transmutation', 'greater orb of transmutation'],
+      '完美蛻變石': ['perfect-orb-of-transmutation', 'perfect orb of transmutation'],
+      '機會石': ['chance', 'orb of chance'],
+      '瓦爾寶珠': ['vaal', 'vaal orb'],
+      '破裂石': ['fracturing-orb', 'fracturing orb'],
+      '抹除石': ['annul', 'orb of annulment'],
+      '工匠石': ['artificers', 'artificers orb'],
+      '高階工匠石': ['greater-jewellers-orb', 'greater jewellers orb'],
+      '完美工匠石': ['perfect-jewellers-orb', 'perfect jewellers orb'],
+      '製圖釘': ['gcp', 'gemcutters prism'],
+      '寶石匠的稜鏡': ['gcp', 'gemcutters prism'],
+      '玻璃彈珠': ['bauble', 'glassblowers bauble'],
+      '磨刀石': ['whetstone', 'blacksmiths whetstone'],
+      '護甲片': ['scrap', 'armourers scrap'],
+      '奧術蝕刻師': ['etcher', 'arcanists etcher'],
+      '晦澀之鑰': ['cryptic-key', 'cryptic key'],
+      '萃取石': ['orb-of-extraction', 'orb of extraction'],
+      '策匠石': ['architects-orb', 'architects orb'],
+      '結晶腐化': ['crystallised-corruption', 'crystallised corruption'],
+      '核心擾亂器': ['core-destabiliser', 'core destabiliser'],
+      '遠古灌注器': ['ancient-infuser', 'ancient infuser'],
+      '瓦爾栽培寶珠': ['vaal-cultivation-orb', 'vaal cultivation orb'],
+      '科佩克奉獻寶珠': ['kopecs-orb-of-sacrifice'],
+      '卡瑪薩奉獻寶珠': ['kamasas-orb-of-sacrifice'],
+      '瓦爾護甲鍛造師的灌注器': ['vaal-armourers-infuser'],
+      '瓦爾鐵匠的灌注器': ['vaal-blacksmiths-infuser'],
+      '瓦爾奧術師的灌注器': ['vaal-arcanists-infuser'],
+      '瓦爾催化灌注器': ['vaal-catalysing-infuser'],
+      '悉妮蔻拉的髮絲': ['hinekoras-lock', 'hinekoras lock'],
+      '幻像異界': ['simulacrum'],
+      '幻像斷片': ['simulacrum-splinter'],
+      '渡鴉之映': ['ravens-reflection'],
+      '裂痕領主囊腫': ['breachlord-sac'],
+      '闇影呼喚': ['call-of-the-shadows'],
+      '怯懦之運': ['cowardly-fate'],
+      '致命之運': ['deadly-fate'],
+      '勝利之運': ['victorious-fate'],
+      '褪色危機碎片': ['faded-crisis-fragment'],
+      '遠古危機碎片': ['ancient-crisis-fragment'],
+      '風化危機碎片': ['weathered-crisis-fragment'],
+      '骷髏馬克的邀請': ['kulemaks-invitation'],
+      '原初搖籃': ['origin-cradle'],
+      '原初核心': ['origin-core'],
+      '原初光輝': ['origin-spark'],
+      '黎明寶庫鑰匙': ['twilight-reliquary-key'],
+      '湯馬祖的寶庫鑰匙': ['tangmazus-reliquary-key'],
+      '儀式寶庫鑰匙': ['ritualistic-reliquary-key'],
+      '仲裁者的寶庫鑰匙': ['the-arbiters-reliquary-key'],
+      '試煉大師的寶庫鑰匙': ['the-trialmasters-reliquary-key'],
+      '烈許的寶庫鑰匙': ['xeshts-reliquary-key'],
+      '裂痕精髓': ['essence-of-the-breach'],
+      '深淵精髓': ['essence-of-the-abyss'],
+      '譫妄精髓': ['essence-of-delirium'],
+      '極恐精髓': ['essence-of-horror'],
+      '錯亂精髓': ['essence-of-hysteria'],
+      '浮誇精髓': ['essence-of-opulence'],
+      '阿德爾的傳奇': ['aldurs-legacy'],
+      '阿德爾的吐息': ['breath-of-aldur'],
+      '阿德爾的聖怒': ['ire-of-aldur'],
+      '阿德爾的熱情': ['passion-of-aldur'],
+      '卡迪根的頓悟': ['cadigans-epiphany'],
+      '阿斯垂德的創造': ['astrids-creativity'],
+      '瑟蕾的凱旋': ['serles-triumph'],
+      '梅德偉的照料': ['medveds-tending'],
+      '克洛爾的狩獵': ['kolrs-hunt'],
+      '沃拉娜的殘殺': ['voranas-carnage'],
+      '匠鍛符文': ['masterwork-rune'],
+      '鍛鐵符文': ['iron-rune'],
+      '高階鍛鐵符文': ['greater-iron-rune'],
+      '完美鍛鐵符文': ['perfect-iron-rune'],
+      '低階鍛鐵符文': ['lesser-iron-rune'],
+      '完美肉體符文': ['perfect-body-rune'],
+      '高階肉體符文': ['greater-body-rune'],
+      '完美充能符文': ['perfect-charging-rune'],
+      '完美啟發符文': ['perfect-inspiration-rune'],
+      '高階啟發符文': ['greater-inspiration-rune'],
+      '完美心靈符文': ['perfect-mind-rune'],
+      '高階心靈符文': ['greater-mind-rune'],
+      '完美堅實符文': ['perfect-robust-rune'],
+      '高階堅實符文': ['greater-robust-rune'],
+      '堅實符文': ['robust-rune'],
+      '完美暴風符文': ['perfect-storm-rune'],
+      '高階暴風符文': ['greater-storm-rune'],
+      '完美保護符文': ['perfect-ward-rune'],
+      '高階保護符文': ['greater-ward-rune'],
+      '高階沙漠符文': ['greater-desert-rune'],
+      '高階冰川符文': ['greater-glacial-rune'],
+      '高階岩石符文': ['greater-stone-rune'],
+      '高階遠見符文': ['greater-vision-rune'],
+      '高階領導符文': ['greater-rune-of-leadership'],
+      '高階迅捷符文': ['greater-rune-of-alacrity'],
+      '高階奉獻符文': ['greater-rune-of-tithing']
     };
 
     let ninjaMarketData = readJson(NINJA_CACHE_KEY, null);
     let lastVisionImageHash = '';
-
-    const NINJA_AUTO_SYNC_MS = 30 * 60 * 1000;
 
     function normalizeNinjaKey(str) {
       return String(str || '')
@@ -1374,51 +1462,70 @@
         .trim();
     }
 
-    function getFallbackChaosPriceForItem(itemName) {
-      if (!itemName) return null;
-      const found = ITEMS.find(it => it.name === itemName);
-      const fee = found ? found.baseFee : inferBaseFee(itemName);
-      const cats = found ? found.categories : [];
-      const chEx = getEffectiveChaosToEx();
-      const divEx = getEffectiveDivToEx();
-      const divCh = optNum('divToChaosRate') || ((divEx && chEx && chEx > 0) ? divEx / chEx : 13.226);
-
-      // Estimate approximate chaosValue when poe.ninja cannot be reached directly
-      let approxChaos = 1;
-      if (itemName === '混沌石') approxChaos = 1;
-      else if (itemName === '神聖石') approxChaos = divCh;
-      else if (itemName === '崇高石') approxChaos = (chEx && chEx > 0) ? (1 / chEx) : (1 / 30.196);
-      else if (itemName === '破裂石') approxChaos = divCh * 7;
-      else if (itemName === '卡蘭德的魔鏡') approxChaos = divCh * 1200;
-      else if (itemName === '悉妮蔻拉的髮絲') approxChaos = divCh * 180;
-      else if (cats.includes('徵兆') || cats.includes('祭祀') || cats.includes('深淵')) {
-        approxChaos = Math.max(0.5, Number(((fee / 1000) * (divCh * 0.25)).toFixed(2)));
-      } else if (cats.includes('精髓') || cats.includes('符文')) {
-        approxChaos = itemName.startsWith('完美') ? Number((divCh * 1.5).toFixed(2)) : Math.max(0.25, Number(((fee / 1000) * (divCh * 0.3)).toFixed(2)));
-      } else {
-        approxChaos = Math.max(0.2, Number(((fee / 1000) * (divCh * 0.2)).toFixed(2)));
+    // 取得 ninja.json 內「1 混沌」對應的原始數值（這份 JSON 以 divine=1.0 為基準）
+    function getChaosBaseValueInNinja(data) {
+      const items = (data && data.items) || {};
+      const cEntry = items['chaos'] || items['chaos orb'];
+      const cVal = cEntry && Number(cEntry.chaosValue);
+      if (Number.isFinite(cVal) && cVal > 0) return cVal;
+      if (data && Number(data.chaosToEx) > 0 && Number(data.divToEx) > 0) {
+        return Number(data.chaosToEx) / Number(data.divToEx);
       }
-
-      return { chaosValue: approxChaos, isFallback: true };
+      return null;
     }
 
     function getNinjaChaosPriceForItem(itemName) {
       if (!itemName || !ninjaMarketData || !ninjaMarketData.items) return null;
 
-      if (ninjaMarketData.items[itemName] && Number(ninjaMarketData.items[itemName].chaosValue) > 0) {
-        return { ...ninjaMarketData.items[itemName], isFallback: false };
+      const items = ninjaMarketData.items;
+      const chaosUnit = getChaosBaseValueInNinja(ninjaMarketData);
+
+      const toRealChaos = (rawVal) => {
+        const numVal = Number(rawVal);
+        if (!Number.isFinite(numVal) || numVal <= 0) return null;
+        return chaosUnit ? (numVal / chaosUnit) : numVal;
+      };
+
+      const directKeys = [
+        itemName,
+        itemName.toLowerCase(),
+        itemName.toLowerCase().replace(/\s+/g, '-')
+      ];
+      for (const dk of directKeys) {
+        if (items[dk] && Number(items[dk].chaosValue) > 0) {
+          const realC = toRealChaos(items[dk].chaosValue);
+          if (realC !== null) {
+            return { ...items[dk], matchedKey: dk, rawDivineScale: Number(items[dk].chaosValue), chaosValue: realC, isFallback: false };
+          }
+        }
       }
 
-      const mappedEn = NINJA_ITEM_MAP[itemName] || [];
-      const normTarget = normalizeNinjaKey(itemName);
-      const candidates = [itemName.toLowerCase(), normTarget, ...mappedEn.map(x => x.toLowerCase())].filter(Boolean);
+      const mappedKeys = NINJA_ITEM_MAP[itemName] || [];
+      for (const mk of mappedKeys) {
+        const lk = mk.toLowerCase();
+        if (items[lk] && Number(items[lk].chaosValue) > 0) {
+          const realC = toRealChaos(items[lk].chaosValue);
+          if (realC !== null) {
+            return { ...items[lk], matchedKey: lk, rawDivineScale: Number(items[lk].chaosValue), chaosValue: realC, isFallback: false };
+          }
+        }
+      }
 
-      for (const [k, v] of Object.entries(ninjaMarketData.items)) {
+      const normTarget = normalizeNinjaKey(itemName);
+      const candidates = [itemName.toLowerCase(), normTarget, ...mappedKeys.map(x => x.toLowerCase())].filter(Boolean);
+
+      for (const [k, v] of Object.entries(items)) {
         if (!v || !(Number(v.chaosValue) > 0)) continue;
         const lk = k.toLowerCase();
-        const nk = normalizeNinjaKey(k);
-        if (candidates.some(c => lk === c || nk === c || (c.length >= 3 && (lk.includes(c) || nk.includes(c))))) {
-          return { ...v, isFallback: false };
+        const nk = normalizeNinjaKey(k).replace(/-/g, '');
+        if (candidates.some(c => {
+          const nc = c.replace(/-/g, '');
+          return lk === c || nk === nc || (nc.length >= 4 && (lk.includes(c) || nk.includes(nc)));
+        })) {
+          const realC = toRealChaos(v.chaosValue);
+          if (realC !== null) {
+            return { ...v, matchedKey: k, rawDivineScale: Number(v.chaosValue), chaosValue: realC, isFallback: false };
+          }
         }
       }
 
@@ -1435,7 +1542,7 @@
           const count = Object.keys(ninjaMarketData.items).length;
           textEl.innerHTML = `<span class="hit">已載入 poe.ninja 行情（${count} 項 · 更新於 ${ninjaMarketData.updatedAtStr || ''}）</span>｜選取品項後顯示參考價`;
         } else {
-          textEl.textContent = '選取任一物品後顯示參考價（直連 poe.ninja 被擋時會自動套用估算參考）';
+          textEl.textContent = '選取任一物品後顯示參考價（請先填入 ninja.json 網址並按「立即同步」）';
         }
         btnEl.disabled = true;
         return;
@@ -1443,27 +1550,27 @@
 
       const entry = getNinjaChaosPriceForItem(itemName);
       if (!entry || !(Number(entry.chaosValue) > 0)) {
-        textEl.innerHTML = `<span class="warn">${itemName}：無真實 poe.ninja 報價</span>（瀏覽器直連被擋或未載入 JSON，請點「📥 貼 JSON 匯入」或填代理/同源 JSON 網址，或直接以市集／截圖為準）`;
+        textEl.innerHTML = `<span class="warn">${itemName}：ninja.json 暫無此品項對照或報價</span>（可補充 NINJA_ITEM_MAP 或直接以市集／截圖為準）`;
         btnEl.disabled = true;
         return;
       }
 
       const cVal = Number(entry.chaosValue);
-      const chEx = getEffectiveChaosToEx() || (ninjaMarketData && ninjaMarketData.chaosToEx) || (1 / 30.196);
-      const divEx = getEffectiveDivToEx() || (ninjaMarketData && ninjaMarketData.divToEx) || 399.361;
-      const exApprox = (chEx && chEx > 0) ? (cVal * chEx) : null;
-      const divApprox = (exApprox !== null && divEx && divEx > 0) ? (exApprox / divEx) : null;
+      const divChaos = optNum('divToChaosRate') || (() => {
+        const cu = getChaosBaseValueInNinja(ninjaMarketData);
+        return cu ? (1 / cu) : 8.039;
+      })();
+      const divEx = getEffectiveDivToEx() || Number(ninjaMarketData?.divToEx) || 538.21;
+      const exPerChaos = (divEx > 0 && divChaos > 0) ? (divEx / divChaos) : (1 / 70.085);
+      const exApprox = cVal * exPerChaos;
+      const divApprox = divChaos > 0 ? (cVal / divChaos) : null;
 
       const extraParts = [];
-      if (exApprox !== null) extraParts.push(`約 ${fmt(exApprox, 2)} 崇高`);
-      if (divApprox !== null) extraParts.push(`約 ${fmt(divApprox, 3)} 神聖`);
+      if (exApprox !== null && Number.isFinite(exApprox)) extraParts.push(`約 ${fmt(exApprox, 2)} 崇高`);
+      if (divApprox !== null && Number.isFinite(divApprox)) extraParts.push(`約 ${fmt(divApprox, 4)} 神聖`);
       const extraStr = extraParts.length ? `（${extraParts.join(' / ')}）` : '';
 
-      const srcLabel = entry.isFallback
-        ? `估算參考（直連 poe.ninja 被擋，依目前匯率推估，僅供參考）`
-        : `poe.ninja 參考（更新於 ${ninjaMarketData.updatedAtStr || ''}，僅供參考）`;
-
-      textEl.innerHTML = `<strong>${itemName}</strong> 參考價：<span class="hit">~${fmt(cVal, 2)} 混沌</span>${extraStr} <span class="sub">（${srcLabel}）</span>`;
+      textEl.innerHTML = `<strong>${itemName}</strong>（<code>${entry.matchedKey}</code>）：<span class="hit">~${fmt(cVal, 3)} 混沌</span>${extraStr} <span class="sub">（poe.ninja 參考 · ${ninjaMarketData.updatedAtStr || ''}）</span>`;
       btnEl.disabled = false;
     }
 
@@ -1476,9 +1583,14 @@
       $('buyChaos').value = Number((cVal * 0.98).toFixed(4));
       $('sellChaos').value = Number((cVal * 1.02).toFixed(4));
 
-      const chEx = getEffectiveChaosToEx() || (ninjaMarketData && ninjaMarketData.chaosToEx) || (1 / 30.196);
-      if (chEx && chEx > 0) {
-        const exVal = cVal * chEx;
+      const divChaos = optNum('divToChaosRate') || (() => {
+        const cu = getChaosBaseValueInNinja(ninjaMarketData);
+        return cu ? (1 / cu) : 8.039;
+      })();
+      const divEx = getEffectiveDivToEx() || Number(ninjaMarketData?.divToEx) || 538.21;
+      const exPerChaos = (divEx > 0 && divChaos > 0) ? (divEx / divChaos) : (1 / 70.085);
+      if (exPerChaos > 0) {
+        const exVal = cVal * exPerChaos;
         $('buyEx').value = Number((exVal * 0.98).toFixed(4));
         $('sellEx').value = Number((exVal * 1.02).toFixed(4));
       }
@@ -1488,13 +1600,14 @@
     }
 
     setTimeout(() => {
-      if (typeof syncPoeNinjaRates === 'function') {
-        syncPoeNinjaRates(false);
-        setInterval(() => syncPoeNinjaRates(false), NINJA_AUTO_SYNC_MS);
+      if (typeof syncRatesFromJson === 'function' && $('rateJsonUrl') && $('rateJsonUrl').value.trim()) {
+        syncRatesFromJson(false);
+        setInterval(() => {
+          if ($('rateJsonUrl') && $('rateJsonUrl').value.trim()) syncRatesFromJson(false);
+        }, NINJA_AUTO_SYNC_MS);
       }
     }, 300);
 
-    
     function toggleNinjaJsonPaste() {
       const box = $('ninjaJsonPasteBox');
       if (!box) return;
@@ -1742,6 +1855,8 @@
         writeJson(STORAGE_KEYS.leagueRates, cache);
 
         const currentLeague = $('leagueSelect').value || data.defaultLeague || 'Runes of Aldur';
+        parseNinjaPayloadToCache(data, currentLeague);
+        updateNinjaItemRefBox($('itemInput').value.trim());
         const applied = applyLeagueRatesFromSources(currentLeague);
 
         if (applied) {
@@ -2982,7 +3097,7 @@
         divToExRate: '',
         chaosToExRate: '',
         divToChaosRate: '',
-        rateJsonUrl: '',
+        rateJsonUrl: 'https://weijay427.github.io/poe2arbitrage/ninja.json',
         rateSyncMinutes: '5',
         autoRateUpdate: false,
         holdDiv: '',
