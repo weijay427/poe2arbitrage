@@ -1,591 +1,597 @@
 {
   "league": "Runes of Aldur",
-  "updatedAt": "2026-12-05T02:24:54.282079+00:00",
+  "updatedAt": "2026-12-05T11:00:09.046211+00:00",
   "divToChaos": 1.0,
-  "chaosToEx": 523.560209,
-  "divToEx": 523.5602,
+  "chaosToEx": 577.700751,
+  "divToEx": 577.7008,
   "items": {
     "alch": {
-      "chaosValue": 0.0026
+      "chaosValue": 0.0023
     },
     "exalted": {
-      "chaosValue": 0.0019
+      "chaosValue": 0.0017
     },
     "ancient-infuser": {
-      "chaosValue": 0.4167
+      "chaosValue": 0.7179
     },
     "chaos": {
-      "chaosValue": 0.1304
+      "chaosValue": 0.1277
     },
     "divine": {
       "chaosValue": 1.0
     },
     "annul": {
-      "chaosValue": 0.4732
+      "chaosValue": 0.4329
     },
     "architects-orb": {
-      "chaosValue": 9.24
+      "chaosValue": 9.62
     },
     "artificers": {
-      "chaosValue": 0.001
+      "chaosValue": 0.004
     },
     "aug": {
-      "chaosValue": 0.0002
+      "chaosValue": 0.0013
     },
     "bauble": {
-      "chaosValue": 0.0932
+      "chaosValue": 0.1025
     },
     "chance": {
-      "chaosValue": 0.0445
+      "chaosValue": 0.0336
     },
     "fracturing-orb": {
-      "chaosValue": 7.4
+      "chaosValue": 6.98
     },
     "greater-regal-orb": {
-      "chaosValue": 0.0222
+      "chaosValue": 0.02
     },
     "perfect-chaos-orb": {
-      "chaosValue": 5.26
+      "chaosValue": 5.15
     },
     "perfect-exalted-orb": {
-      "chaosValue": 2.6
+      "chaosValue": 1.99
     },
     "perfect-jewellers-orb": {
-      "chaosValue": 1.04
-    },
-    "perfect-regal-orb": {
-      "chaosValue": 0.6
+      "chaosValue": 1.35
     },
     "scrap": {
-      "chaosValue": 0.0057
+      "chaosValue": 0.0023
     },
     "vaal-armourers-infuser": {
-      "chaosValue": 1.52
+      "chaosValue": 1.1
+    },
+    "vaal-blacksmiths-infuser": {
+      "chaosValue": 0.5833
     },
     "cryptic-key": {
-      "chaosValue": 0.3469
+      "chaosValue": 0.1731
     },
     "core-destabiliser": {
-      "chaosValue": 0.5
+      "chaosValue": 0.6
     },
     "crystallised-corruption": {
-      "chaosValue": 6.23
+      "chaosValue": 3.08
     },
     "etcher": {
-      "chaosValue": 0.0793
-    },
-    "hinekoras-lock": {
-      "chaosValue": 2570.0
+      "chaosValue": 0.0206
     },
     "kopecs-orb-of-sacrifice": {
-      "chaosValue": 7.0
+      "chaosValue": 6.0
+    },
+    "perfect-regal-orb": {
+      "chaosValue": 0.0215
     },
     "regal": {
       "chaosValue": 0.005
     },
-    "vaal-blacksmiths-infuser": {
-      "chaosValue": 0.6087
+    "vaal-arcanists-infuser": {
+      "chaosValue": 0.01
     },
     "chance-shard": {
-      "chaosValue": 0.0019
+      "chaosValue": 0.0017
     },
     "lesser-jewellers-orb": {
       "chaosValue": 0.0002
     },
     "gcp": {
-      "chaosValue": 0.079
+      "chaosValue": 0.0576
     },
     "greater-chaos-orb": {
-      "chaosValue": 0.3981
+      "chaosValue": 0.4557
     },
     "greater-exalted-orb": {
-      "chaosValue": 0.2789
+      "chaosValue": 0.0165
     },
     "greater-jewellers-orb": {
-      "chaosValue": 0.2353
+      "chaosValue": 0.0765
     },
     "greater-orb-of-augmentation": {
-      "chaosValue": 0.0033
+      "chaosValue": 0.0004
     },
-    "mirror": {
-      "chaosValue": 9017.0
+    "greater-orb-of-transmutation": {
+      "chaosValue": 0.0009
     },
-    "orb-of-extraction": {
-      "chaosValue": 2.84
-    },
-    "perfect-orb-of-augmentation": {
-      "chaosValue": 0.0979
-    },
-    "perfect-orb-of-transmutation": {
-      "chaosValue": 0.0454
-    },
-    "transmute": {
-      "chaosValue": 0.0012
-    },
-    "vaal-catalysing-infuser": {
-      "chaosValue": 7.98
-    },
-    "vaal": {
-      "chaosValue": 0.0145
-    },
-    "vaal-cultivation-orb": {
-      "chaosValue": 1.73
-    },
-    "whetstone": {
-      "chaosValue": 0.0096
-    },
-    "wisdom": {
-      "chaosValue": 0.0007
-    },
-    "yaomacs-orb-of-sacrifice": {
-      "chaosValue": 1.0
-    },
-    "yuguls-orb-of-sacrifice": {
-      "chaosValue": 0.7174
-    },
-    "breachlord-sac": {
-      "chaosValue": 15.15
-    },
-    "call-of-the-shadows": {
-      "chaosValue": 0.398
-    },
-    "ancient-crisis-fragment": {
-      "chaosValue": 2.63
-    },
-    "faded-crisis-fragment": {
-      "chaosValue": 4.66
-    },
-    "kulemaks-invitation": {
-      "chaosValue": 1.85
-    },
-    "origin-cradle": {
-      "chaosValue": 7.44
-    },
-    "ravens-reflection": {
-      "chaosValue": 0.2857
-    },
-    "simulacrum": {
-      "chaosValue": 3.2
-    },
-    "twilight-reliquary-key": {
-      "chaosValue": 0.1667
-    },
-    "cowardly-fate": {
-      "chaosValue": 5.89
-    },
-    "deadly-fate": {
-      "chaosValue": 5.52
-    },
-    "tangmazus-reliquary-key": {
-      "chaosValue": 101.0
-    },
-    "origin-core": {
-      "chaosValue": 20.63
-    },
-    "origin-spark": {
-      "chaosValue": 8.88
-    },
-    "shattered-triskelion": {
-      "chaosValue": 0.4776
-    },
-    "simulacrum-splinter": {
-      "chaosValue": 0.0111
-    },
-    "the-trialmasters-reliquary-key": {
-      "chaosValue": 383.3
-    },
-    "the-triskelion-reforged": {
-      "chaosValue": 0.5158
-    },
-    "victorious-fate": {
-      "chaosValue": 5.62
-    },
-    "weathered-crisis-fragment": {
-      "chaosValue": 1.06
-    },
-    "essence-of-delirium": {
-      "chaosValue": 0.6875
-    },
-    "essence-of-the-breach": {
-      "chaosValue": 0.1494
-    },
-    "perfect-essence-of-abrasion": {
-      "chaosValue": 0.1304
-    },
-    "greater-essence-of-opulence": {
-      "chaosValue": 0.2
-    },
-    "greater-essence-of-ruin": {
-      "chaosValue": 0.1
-    },
-    "perfect-essence-of-battle": {
+    "kamasas-orb-of-sacrifice": {
       "chaosValue": 0.5
     },
-    "essence-of-abrasion": {
-      "chaosValue": 0.0153
+    "mirror": {
+      "chaosValue": 6605.0
+    },
+    "orb-of-extraction": {
+      "chaosValue": 1.97
+    },
+    "perfect-orb-of-augmentation": {
+      "chaosValue": 0.1041
+    },
+    "perfect-orb-of-transmutation": {
+      "chaosValue": 0.0017
+    },
+    "transmute": {
+      "chaosValue": 0.0043
+    },
+    "vaal-catalysing-infuser": {
+      "chaosValue": 14.54
+    },
+    "vaal": {
+      "chaosValue": 0.01
+    },
+    "vaal-cultivation-orb": {
+      "chaosValue": 1.45
+    },
+    "whetstone": {
+      "chaosValue": 0.0146
+    },
+    "wisdom": {
+      "chaosValue": 0.0
+    },
+    "breachlord-sac": {
+      "chaosValue": 15.88
+    },
+    "call-of-the-shadows": {
+      "chaosValue": 0.8432
+    },
+    "cowardly-fate": {
+      "chaosValue": 5.61
+    },
+    "deadly-fate": {
+      "chaosValue": 5.27
+    },
+    "faded-crisis-fragment": {
+      "chaosValue": 4.52
+    },
+    "kulemaks-invitation": {
+      "chaosValue": 1.62
+    },
+    "origin-cradle": {
+      "chaosValue": 10.14
+    },
+    "ravens-reflection": {
+      "chaosValue": 0.2755
+    },
+    "simulacrum": {
+      "chaosValue": 3.12
+    },
+    "twilight-reliquary-key": {
+      "chaosValue": 0.0173
+    },
+    "ancient-crisis-fragment": {
+      "chaosValue": 3.21
+    },
+    "the-triskelion-reforged": {
+      "chaosValue": 0.5
+    },
+    "origin-core": {
+      "chaosValue": 19.08
+    },
+    "origin-spark": {
+      "chaosValue": 6.55
+    },
+    "shattered-triskelion": {
+      "chaosValue": 0.1731
+    },
+    "simulacrum-splinter": {
+      "chaosValue": 0.0064
+    },
+    "victorious-fate": {
+      "chaosValue": 5.52
+    },
+    "weathered-crisis-fragment": {
+      "chaosValue": 1.0
+    },
+    "essence-of-delirium": {
+      "chaosValue": 0.75
+    },
+    "essence-of-the-breach": {
+      "chaosValue": 0.1277
+    },
+    "greater-essence-of-insulation": {
+      "chaosValue": 0.0138
+    },
+    "greater-essence-of-sorcery": {
+      "chaosValue": 0.0017
+    },
+    "essence-of-sorcery": {
+      "chaosValue": 2.0
+    },
+    "greater-essence-of-opulence": {
+      "chaosValue": 0.1778
+    },
+    "greater-essence-of-ruin": {
+      "chaosValue": 0.5
+    },
+    "perfect-essence-of-battle": {
+      "chaosValue": 0.5789
+    },
+    "essence-of-haste": {
+      "chaosValue": 5.0
     },
     "essence-of-horror": {
       "chaosValue": 0.5
     },
     "essence-of-hysteria": {
-      "chaosValue": 0.3
-    },
-    "essence-of-insanity": {
-      "chaosValue": 0.2
+      "chaosValue": 1.0
     },
     "essence-of-the-abyss": {
-      "chaosValue": 0.3333
+      "chaosValue": 0.0007
     },
-    "greater-essence-of-alacrity": {
-      "chaosValue": 0.0153
+    "essence-of-the-body": {
+      "chaosValue": 0.0433
     },
     "greater-essence-of-command": {
-      "chaosValue": 0.0153
+      "chaosValue": 0.0152
     },
-    "greater-essence-of-ice": {
-      "chaosValue": 0.0019
-    },
-    "greater-essence-of-sorcery": {
-      "chaosValue": 0.0019
-    },
-    "perfect-essence-of-alacrity": {
-      "chaosValue": 0.0896
+    "perfect-essence-of-abrasion": {
+      "chaosValue": 0.1385
     },
     "greater-essence-of-abrasion": {
-      "chaosValue": 0.0266
+      "chaosValue": 0.0312
     },
     "greater-essence-of-electricity": {
-      "chaosValue": 0.0096
+      "chaosValue": 0.0244
     },
-    "greater-essence-of-grounding": {
-      "chaosValue": 0.0019
+    "greater-essence-of-enhancement": {
+      "chaosValue": 0.0017
     },
     "greater-essence-of-haste": {
-      "chaosValue": 0.0764
-    },
-    "greater-essence-of-insulation": {
-      "chaosValue": 0.0159
+      "chaosValue": 0.1
     },
     "greater-essence-of-seeking": {
-      "chaosValue": 0.0019
+      "chaosValue": 0.0017
     },
     "greater-essence-of-thawing": {
-      "chaosValue": 0.0019
+      "chaosValue": 0.0017
     },
-    "greater-essence-of-the-infinite": {
-      "chaosValue": 0.0019
+    "greater-essence-of-the-body": {
+      "chaosValue": 0.0017
+    },
+    "lesser-essence-of-flames": {
+      "chaosValue": 1.0
+    },
+    "lesser-essence-of-ice": {
+      "chaosValue": 0.0312
+    },
+    "perfect-essence-of-enhancement": {
+      "chaosValue": 0.0087
+    },
+    "perfect-essence-of-ice": {
+      "chaosValue": 0.0433
+    },
+    "perfect-essence-of-insulation": {
+      "chaosValue": 0.1277
+    },
+    "perfect-essence-of-seeking": {
+      "chaosValue": 0.0866
     },
     "perfect-essence-of-sorcery": {
-      "chaosValue": 0.0186
+      "chaosValue": 0.0182
+    },
+    "perfect-essence-of-the-mind": {
+      "chaosValue": 0.0381
     },
     "aldurs-legacy": {
-      "chaosValue": 531.7
+      "chaosValue": 592.5
     },
-    "ancient-rune-of-dueling": {
-      "chaosValue": 0.0573
-    },
-    "ancient-rune-of-prowess": {
-      "chaosValue": 0.0048
-    },
-    "ancient-rune-of-splinters": {
-      "chaosValue": 0.0306
+    "ancient-rune-of-retaliation": {
+      "chaosValue": 1.0
     },
     "ancient-rune-of-the-horde": {
-      "chaosValue": 0.0955
-    },
-    "ancient-rune-of-the-titan": {
-      "chaosValue": 0.0573
+      "chaosValue": 0.5109
     },
     "astrids-creativity": {
-      "chaosValue": 6.23
+      "chaosValue": 6.62
     },
     "betrayal-of-aldur": {
-      "chaosValue": 1.0
+      "chaosValue": 2.0
     },
     "breath-of-aldur": {
-      "chaosValue": 0.2
+      "chaosValue": 0.1277
     },
     "cadigans-epiphany": {
-      "chaosValue": 11.33
+      "chaosValue": 7.7
     },
-    "countess-seskes-rune-of-archery": {
-      "chaosValue": 1.0
-    },
-    "courtesan-mannans-rune-of-cruelty": {
-      "chaosValue": 0.1208
+    "craiceanns-rune-of-warding": {
+      "chaosValue": 0.6667
     },
     "farruls-rune-of-the-hunt": {
-      "chaosValue": 0.0573
+      "chaosValue": 0.1277
     },
-    "fenumus-rune-of-spinning": {
-      "chaosValue": 0.3056
+    "greater-rune-of-nobility": {
+      "chaosValue": 1.53
     },
-    "greater-desert-rune": {
-      "chaosValue": 0.0278
+    "greater-vision-rune": {
+      "chaosValue": 0.8941
     },
     "masterwork-rune": {
-      "chaosValue": 1.08
+      "chaosValue": 0.6296
     },
-    "medveds-tending": {
-      "chaosValue": 1.67
+    "rune-of-foundations": {
+      "chaosValue": 2.0
     },
-    "rune-of-consistency": {
-      "chaosValue": 1.0
+    "rune-of-the-blossom": {
+      "chaosValue": 1.32
     },
-    "saqawals-rune-of-erosion": {
-      "chaosValue": 1.57
+    "thane-girts-rune-of-wildness": {
+      "chaosValue": 0.1277
     },
     "warding-rune-of-heart": {
-      "chaosValue": 0.6522
+      "chaosValue": 0.6387
     },
-    "ancient-rune-of-shattering": {
+    "warding-rune-of-obsession": {
+      "chaosValue": 0.2555
+    },
+    "warding-rune-of-reinforcement": {
+      "chaosValue": 3.83
+    },
+    "countess-seskes-rune-of-archery": {
+      "chaosValue": 1.4
+    },
+    "courtesan-mannans-rune-of-cruelty": {
+      "chaosValue": 1.0
+    },
+    "craiceanns-rune-of-recovery": {
       "chaosValue": 1.0
     },
     "emergent-possibility": {
       "chaosValue": 100.0
     },
     "farruls-rune-of-the-chase": {
-      "chaosValue": 0.2289
+      "chaosValue": 1.0
     },
-    "fenumus-rune-of-agony": {
-      "chaosValue": 0.0019
-    },
-    "greater-adept-rune": {
-      "chaosValue": 0.2
-    },
-    "greater-resolve-rune": {
-      "chaosValue": 0.0096
+    "fenumus-rune-of-spinning": {
+      "chaosValue": 1.0
     },
     "greater-rune-of-leadership": {
-      "chaosValue": 6.25
+      "chaosValue": 8.0
     },
-    "iron-rune": {
-      "chaosValue": 1.0
+    "lesser-desert-rune": {
+      "chaosValue": 0.0714
     },
-    "kolrs-hunt": {
-      "chaosValue": 1.0
+    "lesser-ward-rune": {
+      "chaosValue": 0.0839
+    },
+    "medveds-tending": {
+      "chaosValue": 0.0277
     },
     "perfect-body-rune": {
-      "chaosValue": 10.0
+      "chaosValue": 6.0
     },
     "perfect-charging-rune": {
-      "chaosValue": 10.0
+      "chaosValue": 6.0
     },
     "perfect-glacial-rune": {
       "chaosValue": 5.0
     },
     "perfect-mind-rune": {
-      "chaosValue": 9.56
+      "chaosValue": 10.0
     },
-    "rune-of-the-blossom": {
+    "perfect-vision-rune": {
+      "chaosValue": 4.5
+    },
+    "rune-of-acrobatics": {
       "chaosValue": 1.0
     },
     "saqawals-rune-of-the-sky": {
-      "chaosValue": 2.0
+      "chaosValue": 2.6
     },
     "serles-triumph": {
-      "chaosValue": 13.25
+      "chaosValue": 7.0
     },
-    "uhtreds-sidereus": {
-      "chaosValue": 0.4833
+    "the-greatwolfs-rune-of-willpower": {
+      "chaosValue": 1.0
+    },
+    "thruds-might": {
+      "chaosValue": 0.9
     },
     "voranas-carnage": {
       "chaosValue": 2.0
     },
-    "warding-rune-of-reinforcement": {
-      "chaosValue": 1.0
+    "ward-rune": {
+      "chaosValue": 20.0
     },
-    "emergent-protection": {
-      "chaosValue": 4.0
+    "emergent-instinct": {
+      "chaosValue": 35.67
+    },
+    "emergent-vigour": {
+      "chaosValue": 25.0
+    },
+    "fenumus-rune-of-agony": {
+      "chaosValue": 0.0017
+    },
+    "greater-adept-rune": {
+      "chaosValue": 0.1255
+    },
+    "greater-desert-rune": {
+      "chaosValue": 0.0069
     },
     "greater-robust-rune": {
-      "chaosValue": 0.0029
+      "chaosValue": 0.5193
     },
-    "lesser-desert-rune": {
-      "chaosValue": 0.0191
-    },
-    "thane-girts-rune-of-wildness": {
-      "chaosValue": 0.1681
-    },
-    "warding-rune-of-hollowing": {
-      "chaosValue": 0.6113
-    },
-    "farruls-rune-of-grace": {
-      "chaosValue": 0.1662
+    "rune-of-confrontation": {
+      "chaosValue": 0.0208
     },
     "greater-body-rune": {
-      "chaosValue": 0.0153
+      "chaosValue": 0.0138
     },
     "greater-charging-rune": {
-      "chaosValue": 1.0
+      "chaosValue": 2.0
     },
     "greater-glacial-rune": {
-      "chaosValue": 0.0167
+      "chaosValue": 0.0083
     },
     "greater-iron-rune": {
-      "chaosValue": 0.25
+      "chaosValue": 0.125
     },
     "greater-mind-rune": {
-      "chaosValue": 0.0669
-    },
-    "greater-rebirth-rune": {
-      "chaosValue": 0.0057
+      "chaosValue": 0.2555
     },
     "greater-rune-of-alacrity": {
-      "chaosValue": 0.0478
+      "chaosValue": 6.0
     },
     "greater-rune-of-tithing": {
-      "chaosValue": 0.6522
+      "chaosValue": 5.0
     },
     "greater-storm-rune": {
-      "chaosValue": 0.1
-    },
-    "greater-vision-rune": {
-      "chaosValue": 0.0004
+      "chaosValue": 0.0127
     },
     "greater-ward-rune": {
       "chaosValue": 1.0
     },
     "hedgewitch-assandras-rune-of-wisdom": {
-      "chaosValue": 1.0
-    },
-    "ire-of-aldur": {
-      "chaosValue": 0.1304
+      "chaosValue": 0.0173
     },
     "katlas-gloom": {
-      "chaosValue": 1.2
-    },
-    "lady-hestras-rune-of-winter": {
-      "chaosValue": 0.0267
+      "chaosValue": 0.0173
     },
     "lesser-glacial-rune": {
       "chaosValue": 4.0
     },
     "lesser-iron-rune": {
-      "chaosValue": 0.2388
+      "chaosValue": 0.3832
+    },
+    "lesser-robust-rune": {
+      "chaosValue": 0.5109
     },
     "lesser-storm-rune": {
       "chaosValue": 4.0
     },
     "passion-of-aldur": {
-      "chaosValue": 0.0764
+      "chaosValue": 0.0866
     },
     "perfect-desert-rune": {
-      "chaosValue": 6.0
+      "chaosValue": 5.57
     },
     "perfect-iron-rune": {
-      "chaosValue": 4.11
-    },
-    "perfect-robust-rune": {
-      "chaosValue": 5.0
+      "chaosValue": 4.0
     },
     "perfect-storm-rune": {
       "chaosValue": 5.0
     },
-    "perfect-ward-rune": {
-      "chaosValue": 6.0
-    },
     "rune-of-culmination": {
       "chaosValue": 1.0
     },
-    "rune-of-foundations": {
-      "chaosValue": 2.0
+    "rune-of-reach": {
+      "chaosValue": 2.55
     },
     "rune-of-renown": {
-      "chaosValue": 0.5
+      "chaosValue": 0.3029
     },
-    "rune-of-the-hunt": {
-      "chaosValue": 1.04
+    "rune-of-the-prism": {
+      "chaosValue": 0.0052
+    },
+    "rune-of-vital-flame": {
+      "chaosValue": 0.3333
     },
     "rune-of-vitality": {
-      "chaosValue": 0.0076
+      "chaosValue": 0.6387
     },
     "saqawals-rune-of-memory": {
-      "chaosValue": 0.0478
+      "chaosValue": 0.7143
+    },
+    "thane-grannells-rune-of-mastery": {
+      "chaosValue": 0.0017
+    },
+    "thane-myrks-rune-of-summer": {
+      "chaosValue": 0.3333
     },
     "the-greatwolfs-rune-of-claws": {
-      "chaosValue": 0.0597
+      "chaosValue": 0.0185
     },
-    "thruds-might": {
-      "chaosValue": 0.191
+    "warding-rune-of-armature": {
+      "chaosValue": 0.0866
     },
-    "warding-rune-of-nourishment": {
-      "chaosValue": 1.0
+    "warding-rune-of-desperation": {
+      "chaosValue": 0.0156
     },
-    "atmohuas-soul-core-of-retreat": {
-      "chaosValue": 2.67
+    "warding-rune-of-glancing": {
+      "chaosValue": 2.55
     },
-    "atziris-soul-core-of-alacrity": {
-      "chaosValue": 7.0
+    "warding-rune-of-protection": {
+      "chaosValue": 0.0415
     },
-    "soul-core-of-citaqualotl": {
-      "chaosValue": 1.91
+    "warding-rune-of-symbiosis": {
+      "chaosValue": 0.0173
     },
     "soul-core-of-tacati": {
-      "chaosValue": 0.25
+      "chaosValue": 0.2273
     },
-    "soul-core-of-topotante": {
-      "chaosValue": 0.0764
+    "cholotls-soul-core-of-war": {
+      "chaosValue": 0.0744
     },
-    "citaqualotls-soul-core-of-foulness": {
-      "chaosValue": 0.0535
+    "atziris-soul-core-of-devotion": {
+      "chaosValue": 16.0
     },
     "atziris-soul-core-of-vitality": {
-      "chaosValue": 10.0
+      "chaosValue": 9.0
     },
-    "jiquanis-soul-core-of-malediction": {
-      "chaosValue": 4.0
+    "jiquanis-soul-core-of-abundance": {
+      "chaosValue": 5.0
     },
-    "jiquanis-soul-core-of-rallying": {
+    "jiquanis-soul-core-of-munitions": {
       "chaosValue": 3.0
     },
-    "quipolatls-soul-core-of-flow": {
-      "chaosValue": 2.67
+    "jiquanis-soul-core-of-quaking": {
+      "chaosValue": 19.0
     },
     "soul-core-of-azcapa": {
-      "chaosValue": 2.86
+      "chaosValue": 2.83
+    },
+    "soul-core-of-citaqualotl": {
+      "chaosValue": 1.0
     },
     "soul-core-of-jiquani": {
-      "chaosValue": 1.17
-    },
-    "soul-core-of-ticaba": {
       "chaosValue": 1.0
     },
-    "topotantes-soul-core-of-dampening": {
-      "chaosValue": 1.0
+    "soul-core-of-zantipi": {
+      "chaosValue": 2.0
     },
     "xipocados-soul-core-of-dominion": {
-      "chaosValue": 3.75
+      "chaosValue": 4.0
     },
     "xopecs-soul-core-of-power": {
-      "chaosValue": 50.0
+      "chaosValue": 30.0
     },
     "estazuntis-soul-core-of-convalescence": {
-      "chaosValue": 0.0038
+      "chaosValue": 0.0035
     },
-    "guatelitzis-soul-core-of-endurance": {
-      "chaosValue": 0.0191
+    "atziris-soul-core-of-inoculation": {
+      "chaosValue": 0.0017
     },
-    "jiquanis-soul-core-of-quaking": {
-      "chaosValue": 0.0134
-    },
-    "hayoxis-soul-core-of-heatproofing": {
-      "chaosValue": 1.0
+    "soul-core-of-topotante": {
+      "chaosValue": 0.0692
     },
     "jiquanis-soul-core-of-radiance": {
-      "chaosValue": 0.0019
+      "chaosValue": 0.0017
     },
     "jiquanis-soul-core-of-rippling": {
-      "chaosValue": 0.0191
+      "chaosValue": 2.0
     },
-    "jiquanis-soul-core-of-squalls": {
+    "jiquanis-soul-core-of-thundering": {
       "chaosValue": 1.0
     },
-    "quipolatls-thesis": {
-      "chaosValue": 50.0
+    "jiquanis-thesis": {
+      "chaosValue": 350.0
     },
     "raven-touched-shard": {
-      "chaosValue": 106.7
+      "chaosValue": 85.75
     },
     "soul-core-of-atmohua": {
       "chaosValue": 3.0
@@ -593,17 +599,14 @@
     "soul-core-of-cholotl": {
       "chaosValue": 4.0
     },
+    "soul-core-of-opiloti": {
+      "chaosValue": 0.0138
+    },
     "soul-core-of-puhuarte": {
-      "chaosValue": 0.0764
+      "chaosValue": 0.0848
     },
     "soul-core-of-quipolatl": {
-      "chaosValue": 2.0
-    },
-    "soul-core-of-tzamoto": {
-      "chaosValue": 0.6522
-    },
-    "soul-core-of-zalatl": {
-      "chaosValue": 2.67
+      "chaosValue": 2.88
     },
     "tzamotos-soul-core-of-ferocity": {
       "chaosValue": 2.0
